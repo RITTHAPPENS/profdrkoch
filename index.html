@@ -82,29 +82,64 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .kopf-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1360px;margin:0 auto;padding:10px 28px;height:78px}
 .marke img{height:58px;width:auto;max-width:none}
 @media(max-width:520px){.kopf-inner{height:68px;padding:8px 18px}.marke img{height:44px}}
-.menue{display:flex;gap:26px;font-size:15px;font-weight:600;white-space:nowrap}
-.menue a{position:relative;padding:6px 0}
-.menue a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.menue a:hover::after{transform:scaleX(1)}
+.menue{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600;white-space:nowrap}
+.menue-link{position:relative;display:inline-flex;align-items:center;gap:5px;padding:6px 0}
+.menue-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.menue-link:hover::after,.menue-punkt:hover>.menue-link::after,.menue-punkt:focus-within>.menue-link::after{transform:scaleX(1)}
+.menue-link .caret{width:13px;height:13px;transition:transform .35s var(--ease)}
+.menue-punkt{position:relative}
+.menue-punkt:hover .caret,.menue-punkt:focus-within .caret{transform:rotate(180deg)}
+.unter{position:absolute;top:calc(100% + 20px);left:-28px;width:560px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;padding:24px 24px 18px;background:var(--papier);border:1px solid var(--linie);border-radius:var(--radius-m);box-shadow:var(--schatten);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .35s var(--ease),visibility 0s linear .35s}
+.unter::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px}
+.menue-punkt:hover .unter,.menue-punkt:focus-within .unter{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .35s var(--ease)}
+.unter-titel{font-size:13px;font-weight:800;color:var(--rose-tief);padding:0 10px 6px}
+.unter a{display:block;padding:8px 10px;border-radius:10px;font-weight:600;font-size:15px;white-space:normal;transition:background-color .2s ease,color .2s ease}
+.unter a:hover,.unter a:focus-visible{background:var(--rose-blass);color:var(--rose-dunkel)}
+.unter .unter-alle{grid-column:1 / -1;display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:14px;border-top:1px solid var(--linie);border-radius:0;color:var(--gruen);font-weight:700}
+.unter .unter-alle:hover{background:none;color:var(--rose-tief)}
 .kopf-aktion{display:flex;align-items:center;gap:16px}
 .kopf-aktion .knopf{padding:12px 22px;font-size:15px}
 .tel{display:none;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--gruen);white-space:nowrap}
 .tel:hover{color:var(--rose-tief)}
 @media(min-width:1440px){.tel{display:inline-flex}}
-.burger{display:none;width:46px;height:46px;align-items:center;justify-content:center;border-radius:14px;border:1px solid var(--linie);background:var(--papier)}
-.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;border-radius:2px;background:var(--tinte);transition:transform .3s var(--ease),opacity .2s ease}
-.burger span{position:relative}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0}
-.burger span::before{top:-6px}.burger span::after{top:6px}
-.burger[aria-expanded="true"] span{background:transparent}
-.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
-.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+/* Burger als Bogendraht mit zwei Brackets */
+.burger{display:none;width:50px;height:50px;align-items:center;justify-content:center;border-radius:999px;background:var(--rose-blass);transition:background-color .3s ease}
+.burger:hover{background:var(--rose-hell)}
+.draht-icon{position:relative;width:24px;height:18px}
+.draht-icon i{position:absolute;left:0;width:24px;height:2.5px;border-radius:2px;background:var(--rose-dunkel);transition:transform .45s var(--ease),opacity .25s ease,top .45s var(--ease),background-color .3s ease}
+.draht-icon i:nth-child(1){top:0}
+.draht-icon i:nth-child(2){top:7.75px}
+.draht-icon i:nth-child(3){top:15.5px}
+.draht-icon i:nth-child(2)::before,.draht-icon i:nth-child(2)::after{content:"";position:absolute;top:-2.75px;width:8px;height:8px;border-radius:2.5px;background:inherit}
+.draht-icon i:nth-child(2)::before{left:3px}
+.draht-icon i:nth-child(2)::after{right:3px}
+.burger[aria-expanded="true"]{background:var(--rose-tief)}
+.burger[aria-expanded="true"] .draht-icon i{background:#fff}
+.burger[aria-expanded="true"] .draht-icon i:nth-child(1){top:7.75px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] .draht-icon i:nth-child(2){opacity:0;transform:scaleX(.3)}
+.burger[aria-expanded="true"] .draht-icon i:nth-child(3){top:7.75px;transform:rotate(-45deg)}
 @media(max-width:1180px){.menue{display:none}.burger{display:flex}}
 @media(max-width:560px){.kopf-aktion .knopf{display:none}}
-.mobilmenue{display:none;flex-direction:column;padding:8px 28px 24px;border-top:1px solid var(--linie);background:var(--papier)}
+.mobilmenue{display:none;position:absolute;left:0;right:0;top:100%;height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;padding:10px 28px calc(28px + env(safe-area-inset-bottom));background:var(--creme);border-top:1px solid var(--linie)}
+@media(max-width:520px){.mobilmenue{height:calc(100dvh - 68px);padding-left:18px;padding-right:18px}}
 .mobilmenue.offen{display:flex}
-.mobilmenue a{padding:14px 0;font-weight:700;font-size:18px;font-family:var(--schrift-display);border-bottom:1px solid var(--linie)}
-.mobilmenue a:last-child{border-bottom:none;color:var(--rose-tief)}
+@media(prefers-reduced-motion:no-preference){.mobilmenue.offen>*{animation:hoch .55s var(--ease) both}.mobilmenue.offen>*:nth-child(2){animation-delay:.03s}.mobilmenue.offen>*:nth-child(3){animation-delay:.06s}.mobilmenue.offen>*:nth-child(4){animation-delay:.09s}.mobilmenue.offen>*:nth-child(5){animation-delay:.12s}.mobilmenue.offen>*:nth-child(6){animation-delay:.15s}.mobilmenue.offen>*:nth-child(7){animation-delay:.18s}}
+.m-link,.m-gruppe summary{display:flex;align-items:center;justify-content:space-between;padding:16px 2px;font-family:var(--schrift-display);font-weight:700;font-size:26px;letter-spacing:-.02em;border-bottom:1px solid var(--linie);cursor:pointer;list-style:none}
+.m-gruppe summary::-webkit-details-marker{display:none}
+.m-gruppe summary .ico{width:22px;height:22px;color:var(--rose-tief);transition:transform .4s var(--ease)}
+.m-gruppe[open] summary .ico{transform:rotate(180deg)}
+.m-gruppe[open] summary{color:var(--rose-tief);border-bottom-color:transparent}
+.m-unter{display:flex;flex-direction:column;padding:2px 0 16px;border-bottom:1px solid var(--linie)}
+.m-unter .unter-titel{padding:12px 0 4px}
+.m-unter a{padding:9px 0;font-size:17px;font-weight:600}
+.m-unter a:hover{color:var(--rose-tief)}
+.m-link:hover{color:var(--rose-tief)}
+.m-kontakt{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-kontakt a:not(.knopf){display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:var(--radius-m);background:var(--gruen-blass);font-size:13.5px;color:var(--tinte-weich);line-height:1.35}
+.m-kontakt a:not(.knopf) .ico{color:var(--gruen);margin-top:2px}
+.m-kontakt strong{display:block;color:var(--tinte);font-size:15px}
+.m-kontakt .knopf{grid-column:1 / -1;justify-content:center;padding:16px}
+html.menue-offen{overflow:hidden}
 /* Lesefortschritt, rein über CSS an den Scrollverlauf gebunden */
 .fortschritt{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--rose);transform-origin:left;transform:scaleX(0);display:none}
 @supports (animation-timeline: scroll()){
@@ -344,6 +379,7 @@ footer{padding:72px 0 36px;background:var(--creme)}
   <symbol id="i-mail" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
   <symbol id="i-insta" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
   <symbol id="i-kalender" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></symbol>
+  <symbol id="i-pfeil-unten" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
   <symbol id="i-stern" viewBox="0 0 256 256"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></symbol>
 </svg>
 
@@ -353,27 +389,44 @@ footer{padding:72px 0 36px;background:var(--creme)}
       <img src="assets/logo-praxis-koch.png" alt="Prof. Dr. Rolf Koch und Dr. Sophie-Margareta Koch, Kieferorthopädie" width="1996" height="330">
     </a>
     <nav class="menue" aria-label="Hauptnavigation">
-      <a href="#leistungen">Leistungen</a>
-      <a href="#ueber-uns">Über uns</a>
-      <a href="#bamberg">Bamberg</a>
-      <a href="#ebermannstadt">Ebermannstadt</a>
-      <a href="#jobs">Jobs</a>
-      <a href="#kontakt">Kontakt</a>
+      <div class="menue-punkt">
+        <a class="menue-link" href="#leistungen" aria-haspopup="true">Leistungen<svg class="ico caret"><use href="#i-pfeil-unten"/></svg></a>
+        <div class="unter">
+          <div><p class="unter-titel">Zahnspangen und Schienen</p><a href="#leistungen">Feste Zahnspange</a><a href="#leistungen">Unsichtbare Zahnspange</a><a href="#leistungen">Aligner Schienen</a><a href="#leistungen">Herausnehmbare Spange</a><a href="#leistungen">Stabilisierung danach</a></div>
+          <div><p class="unter-titel">Gezielte Behandlungen</p><a href="#leistungen">Frühbehandlung für Kinder</a><a href="#leistungen">Kiefergelenkbehandlung</a><a href="#leistungen">Schnarchtherapie</a><a href="#leistungen">White Spots mit Icon</a><a href="#leistungen">Skelettale Verankerung (TADs)</a></div>
+          <a class="unter-alle" href="#leistungen">Alle Leistungen im Überblick<svg class="ico"><use href="#i-pfeil"/></svg></a>
+        </div>
+      </div>
+      <a class="menue-link" href="#ueber-uns">Über uns</a>
+      <a class="menue-link" href="#bamberg">Bamberg</a>
+      <a class="menue-link" href="#ebermannstadt">Ebermannstadt</a>
+      <a class="menue-link" href="#jobs">Jobs</a>
+      <a class="menue-link" href="#kontakt">Kontakt</a>
     </nav>
     <div class="kopf-aktion">
       <a class="tel" href="tel:+49951981410"><svg class="ico"><use href="#i-tel"/></svg>0951 98141-0</a>
       <a class="knopf knopf-voll" href="#termin" data-termin>Termin buchen</a>
-      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobilmenue"><span></span></button>
+      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobilmenue"><span class="draht-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
   </div>
   <nav class="mobilmenue" id="mobilmenue" aria-label="Mobile Navigation">
-    <a href="#leistungen">Leistungen</a>
-    <a href="#ueber-uns">Über uns</a>
-    <a href="#bamberg">Praxis Bamberg</a>
-    <a href="#ebermannstadt">Praxis Ebermannstadt</a>
-    <a href="#jobs">Jobs</a>
-    <a href="#kontakt">Kontakt</a>
-    <a href="#termin" data-termin>Termin buchen</a>
+    <details class="m-gruppe">
+      <summary>Leistungen<svg class="ico"><use href="#i-pfeil-unten"/></svg></summary>
+      <div class="m-unter">
+        <p class="unter-titel">Zahnspangen und Schienen</p><a href="#leistungen">Feste Zahnspange</a><a href="#leistungen">Unsichtbare Zahnspange</a><a href="#leistungen">Aligner Schienen</a><a href="#leistungen">Herausnehmbare Spange</a><a href="#leistungen">Stabilisierung danach</a>
+        <p class="unter-titel">Gezielte Behandlungen</p><a href="#leistungen">Frühbehandlung für Kinder</a><a href="#leistungen">Kiefergelenkbehandlung</a><a href="#leistungen">Schnarchtherapie</a><a href="#leistungen">White Spots mit Icon</a><a href="#leistungen">Skelettale Verankerung (TADs)</a>
+      </div>
+    </details>
+    <a class="m-link" href="#ueber-uns">Über uns</a>
+    <a class="m-link" href="#bamberg">Praxis Bamberg</a>
+    <a class="m-link" href="#ebermannstadt">Praxis Ebermannstadt</a>
+    <a class="m-link" href="#jobs">Jobs</a>
+    <a class="m-link" href="#kontakt">Kontakt</a>
+    <div class="m-kontakt">
+      <a href="tel:+49951981410"><svg class="ico"><use href="#i-tel"/></svg><span>Bamberg<strong>0951 98141-0</strong></span></a>
+      <a href="tel:+4991947251990"><svg class="ico"><use href="#i-tel"/></svg><span>Ebermannstadt<strong>09194 725199-0</strong></span></a>
+      <a class="knopf knopf-voll" href="#termin" data-termin>Termin buchen<svg class="ico"><use href="#i-pfeil"/></svg></a>
+    </div>
   </nav>
   <div class="fortschritt" aria-hidden="true"></div>
 </header>
@@ -395,7 +448,7 @@ footer{padding:72px 0 36px;background:var(--creme)}
         <img src="assets/team-kieferorthopaedie-koch-bamberg.jpg" alt="Prof. Dr. Rolf Koch, Dr. Sophie-Margareta Koch und Leonard Schier in der Praxis in Bamberg" width="1600" height="1150" fetchpriority="high">
       </figure>
       <figure class="bild-klein">
-        <img src="assets/behandlungszimmer-kieferorthopaedie-bamberg.jpg" alt="Behandlungszimmer mit pinken Möbeln und bunten Bildern" width="1600" height="1066">
+        <img src="assets/wartebereich-kunst-praxis-koch.jpg" alt="Rote Stühle vor bunten Kunstdrucken in der Praxis" width="1000" height="869">
       </figure>
     </div>
   </div>
@@ -471,10 +524,10 @@ footer{padding:72px 0 36px;background:var(--creme)}
     <div class="galerie">
       <figure class="g-a"><img src="assets/behandlungszimmer-kieferorthopaedie-bamberg.jpg" alt="Helles Behandlungszimmer mit pinken Schränken und Kunstdrucken an der Wand" width="1600" height="1066" loading="lazy"></figure>
       <figure class="g-b"><img src="assets/behandlungsraum-praxis-koch.jpg" alt="Behandlungsstuhl vor einer Wand mit bunten Fotografien" width="1100" height="1650" loading="lazy"></figure>
-      <figure class="g-c"><img src="assets/kieferorthopaedie-bamberg-kg8yaac9jykxdefu.jpg" alt="Pinker Behandlungsstuhl mit kieferorthopädischen Instrumenten" width="850" height="567" loading="lazy"></figure>
+      <figure class="g-c"><img src="assets/instrumentenwagen-kieferorthopaedie.jpg" alt="Pinker Instrumentenwagen mit bunten Schubladen" width="900" height="960" loading="lazy"></figure>
       <figure class="g-d"><img src="assets/behandlung-zahnspange-bamberg.jpg" alt="Dr. Sophie-Margareta Koch kontrolliert bei einer Patientin den Sitz einer herausnehmbaren Zahnspange" width="1100" height="1376" loading="lazy"></figure>
-      <figure class="g-e"><img src="assets/kieferorthopaedie-bamberg-jj5hbhycuzyhtwda.jpg" alt="Wartebereich mit bunten Möbeln und Vitrine" width="800" height="533" loading="lazy"></figure>
-      <figure class="g-f"><img src="assets/kieferorthopaedie-bamberg-st5aiq83z7mnutkf.jpg" alt="Behandlungsleuchte vor einer Wand mit bunten Fotografien" width="800" height="533" loading="lazy"></figure>
+      <figure class="g-e"><img src="assets/bilderwand-behandlungsraum.jpg" alt="Wand mit bunten Tennisbildern im Behandlungsraum" width="1000" height="571" loading="lazy"></figure>
+      <figure class="g-f"><img src="assets/behandlungsplatz-bunte-schraenke.jpg" alt="Behandlungsplatz mit pinken, lila und grünen Schränken" width="1400" height="550" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -739,6 +792,7 @@ footer{padding:72px 0 36px;background:var(--creme)}
   var mobil = document.getElementById('mobilmenue');
   function setze(offen){
     mobil.classList.toggle('offen', offen);
+    document.documentElement.classList.toggle('menue-offen', offen);
     burger.setAttribute('aria-expanded', offen ? 'true' : 'false');
     burger.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
   }
