@@ -405,3 +405,36 @@ footer{padding:72px 0 36px;background:var(--creme)}
 .verwandt-liste span{font-size:14px;color:var(--rose-tief);font-weight:700}
 @media(max-width:900px){.verwandt-liste{grid-template-columns:1fr}}
 .abschluss.u-abschluss{background:transparent}
+
+/* Mobiles Menü: Link zur Übersicht */
+.m-unter .m-alle{font-weight:800;color:var(--gruen);padding:12px 0 4px}
+
+/* ===== Leistungsübersicht ===== */
+.u-buehne.ohne-krumen{padding-top:64px}
+@media(max-width:980px){.u-buehne.ohne-krumen{padding-top:36px}}
+.lk-gruppe+.lk-gruppe{margin-top:96px}
+.lk-gruppe h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}
+.lk-gruppe .satz{margin-top:12px}
+.lk-gitter{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-areas:"a b c" "a d e";gap:20px;margin-top:36px}
+.lk-gitter.spiegel{grid-template-columns:1fr 1fr 1.3fr;grid-template-areas:"b c a" "d e a"}
+.lk{display:flex;flex-direction:column;background:var(--papier);border:1px solid var(--linie);border-radius:var(--radius-m);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.lk:nth-child(1){grid-area:a}.lk:nth-child(2){grid-area:b}.lk:nth-child(3){grid-area:c}.lk:nth-child(4){grid-area:d}.lk:nth-child(5){grid-area:e}
+.lk figure{overflow:hidden;background:var(--rose-blass)}
+.lk img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1s var(--ease)}
+.lk.gross figure{flex:1;min-height:280px}
+.lk.gross img{height:100%;aspect-ratio:auto}
+.lk-text{padding:20px 22px 22px}
+.lk h3{font-size:21px;line-height:1.2}
+.lk.gross h3{font-size:clamp(24px,2.2vw,30px)}
+.lk p{font-size:15px;color:var(--tinte-weich);margin-top:8px;line-height:1.55}
+.lk .lk-mehr{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:15px;color:var(--rose-tief)}
+.lk .lk-mehr .ico{transition:transform .35s var(--ease)}
+a.lk:hover{transform:translateY(-4px);box-shadow:var(--schatten)}
+a.lk:hover img{transform:scale(1.04)}
+a.lk:hover .lk-mehr .ico{transform:translateX(4px)}
+.lk .nachweis{display:block;font-size:12.5px;color:var(--tinte-weich);margin-top:10px;font-style:italic}
+@media(max-width:980px){
+  .lk-gitter,.lk-gitter.spiegel{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "d e"}
+  .lk.gross figure{min-height:0}.lk.gross img{aspect-ratio:16/9;height:auto}
+}
+@media(max-width:560px){.lk-gitter,.lk-gitter.spiegel{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e"}}
