@@ -1,0 +1,46 @@
+(function(){
+  /* eTermio: hier den Buchungslink der Praxis eintragen. Solange er leer ist,
+     führen alle Buchungsknöpfe zum Abschnitt "Termin" auf dieser Seite. */
+  var ETERMIO_URL = '';
+  if (ETERMIO_URL) {
+    document.querySelectorAll('[data-termin]').forEach(function(a){
+      a.href = ETERMIO_URL; a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+
+  /* Bogendraht im Ablauf: zeichnet sich einmal, wenn der Abschnitt erscheint */
+  var draht = document.getElementById('draht');
+  if ('IntersectionObserver' in window && draht) {
+    draht.classList.add('bereit');
+    new IntersectionObserver(function(e, obs){
+      if (e[0].isIntersecting) { draht.classList.add('da'); obs.disconnect(); }
+    }, { threshold: 0.35 }).observe(draht);
+  }
+
+  /* Seitennavigation: markiert den Abschnitt, der gerade im Blick ist */
+  var links = {};
+  document.querySelectorAll('.spange a').forEach(function(a){ links[a.dataset.ziel] = a; });
+  if ('IntersectionObserver' in window) {
+    var beob = new IntersectionObserver(function(eintraege){
+      eintraege.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function(k){ links[k].removeAttribute('aria-current'); });
+        links[e.target.id] && links[e.target.id].setAttribute('aria-current','true');
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(links).forEach(function(id){ var el = document.getElementById(id); el && beob.observe(el); });
+  }
+
+  /* Mobiles Menü */
+  var burger = document.getElementById('burger');
+  var mobil = document.getElementById('mobilmenue');
+  function setze(offen){
+    mobil.classList.toggle('offen', offen);
+    document.documentElement.classList.toggle('menue-offen', offen);
+    burger.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    burger.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
+  }
+  burger.addEventListener('click', function(){ setze(!mobil.classList.contains('offen')); });
+  mobil.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setze(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setze(false); });
+})();
