@@ -508,3 +508,21 @@ a.ix-zeile:hover .ix-pfeil{background:var(--rose-tief);border-color:var(--rose-t
 @media(max-width:900px){.tipps-grid{grid-template-columns:1fr}}
 .abschluss.u-abschluss{padding-top:112px}
 @media(max-width:860px){.abschluss.u-abschluss{padding-top:80px}}
+
+/* Leistungsseite: Varianten (z. B. Metall oder Keramik) */
+.varianten{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.variante{background:var(--gruen-tief);color:#fff;border-radius:var(--radius-l);padding:38px 38px 32px;display:flex;flex-direction:column}
+.variante h3{font-size:clamp(26px,2.6vw,34px);color:#fff}
+.variante p{margin-top:12px;color:rgba(255,255,255,.82);font-size:16px;line-height:1.55;max-width:42ch}
+.variante dl{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.variante dl div{border-top:1px solid rgba(255,255,255,.22);padding-top:12px}
+.variante dt{font-size:13px;font-weight:800;color:var(--rose-hell)}
+.variante dd{margin-top:2px;font-weight:700;font-size:15.5px}
+.variante-hell{background:var(--rose-blass);color:var(--tinte)}
+.variante-hell h3{color:var(--tinte)}
+.variante-hell p{color:var(--tinte-weich)}
+.variante-hell dl div{border-top-color:rgba(34,48,42,.18)}
+.variante-hell dt{color:var(--rose-tief)}
+.varianten-fuss{margin-top:22px;color:var(--tinte-weich);font-size:15.5px}
+.varianten-fuss a,.anz-hinweis a{color:var(--rose-tief);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.varianten{grid-template-columns:1fr}.variante{padding:28px 24px 24px;border-radius:var(--radius-m)}}
