@@ -44,3 +44,10 @@
   mobil.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setze(false); }); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setze(false); });
 })();
+(function(){
+  /* Teamvideo: bei reduzierter Bewegung nur das Standbild zeigen */
+  var v = document.getElementById('teamvideo');
+  if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    v.removeAttribute('autoplay'); v.pause();
+  }
+})();
