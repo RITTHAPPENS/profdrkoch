@@ -433,3 +433,7 @@ footer{padding:72px 0 36px;background:var(--creme)}
 .bild-video video{aspect-ratio:1280/746;object-position:50% 50%}
 @media(min-width:981px){.buehne:has(.bild-video) .buehne-grid{grid-template-columns:1fr 1.15fr;gap:56px}}
 .bild-video video{height:auto}
+.galerie.galerie-fuenf{grid-template-columns:repeat(4,1fr);grid-template-rows:240px 240px;grid-template-areas:"a a e b" "d f e b"}
+.galerie-fuenf .g-f img{object-position:50% 35%}
+.galerie-fuenf .g-d img{object-position:50% 30%}
+@media(max-width:860px){.galerie.galerie-fuenf{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:190px;grid-template-areas:"a a" "e b" "e b" "d f"}}
