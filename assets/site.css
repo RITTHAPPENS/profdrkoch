@@ -506,3 +506,5 @@ a.ix-zeile:hover .ix-pfeil{background:var(--rose-tief);border-color:var(--rose-t
 .tipps .ico{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--rose-blass);color:var(--rose-tief)}
 .tipps strong{display:block;color:var(--tinte);font-size:17.5px;font-family:var(--schrift-display);margin-bottom:2px}
 @media(max-width:900px){.tipps-grid{grid-template-columns:1fr}}
+.abschluss.u-abschluss{padding-top:112px}
+@media(max-width:860px){.abschluss.u-abschluss{padding-top:80px}}
