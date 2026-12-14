@@ -51,3 +51,21 @@
     v.removeAttribute('autoplay'); v.pause();
   }
 })();
+(function(){
+  /* Leistungsübersicht: Filter nach Alter */
+  var liste = document.getElementById('hub-liste');
+  if (!liste) return;
+  var knoepfe = document.querySelectorAll('.hub-filter button');
+  var anzahl = document.getElementById('hub-anzahl');
+  knoepfe.forEach(function(k){
+    k.addEventListener('click', function(){
+      var f = k.dataset.filter, n = 0;
+      knoepfe.forEach(function(b){ b.setAttribute('aria-pressed', b === k ? 'true' : 'false'); });
+      liste.querySelectorAll('li[data-fuer]').forEach(function(li){
+        var zeigen = f === 'alle' || li.dataset.fuer.split(' ').indexOf(f) > -1;
+        li.hidden = !zeigen; if (zeigen) n++;
+      });
+      anzahl.textContent = n;
+    });
+  });
+})();
