@@ -438,23 +438,32 @@ footer{padding:72px 0 36px;background:var(--creme)}
 .galerie-fuenf .g-d img{object-position:50% 30%}
 @media(max-width:860px){.galerie.galerie-fuenf{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:190px;grid-template-areas:"a a" "e b" "e b" "d f"}}
 
-/* ===== Hub: Filter und Leistungsliste ===== */
-.hub-filter{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.hub-filter button{padding:11px 20px;border-radius:999px;border:1.5px solid var(--linie);background:var(--papier);font-weight:700;font-size:15px;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
-.hub-filter button:hover{border-color:var(--rose-tief);color:var(--rose-tief)}
-.hub-filter button[aria-pressed="true"]{background:var(--gruen);border-color:var(--gruen);color:#fff}
-.hub-liste-bereich{padding:0 0 112px}
-.hub-zaehler{font-size:14.5px;font-weight:700;color:var(--tinte-weich);margin-bottom:16px}
-.hub-liste{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.hub-liste li[hidden]{display:none}
-.hub-eintrag{display:flex;flex-direction:column;height:100%;padding:30px 32px 28px;background:var(--papier);border:1px solid var(--linie);border-radius:var(--radius-m);transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s ease}
-a.hub-eintrag:hover{transform:translateY(-3px);box-shadow:var(--schatten-klein);border-color:var(--rose-hell)}
-.hub-eintrag h2{font-size:clamp(22px,2vw,26px);font-weight:700}
-.hub-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.hub-tags li{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rose-blass);color:var(--rose-dunkel)}
-.hub-eintrag p{margin-top:14px;color:var(--tinte-weich);font-size:16px}
-.hub-eintrag .lk-mehr{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:16px;font-weight:700;font-size:15px;color:var(--rose-tief)}
-a.hub-eintrag:hover .lk-mehr .ico{transform:translateX(4px)}
-.hub-eintrag .lk-mehr .ico{transition:transform .35s var(--ease)}
-@media(max-width:860px){.hub-liste{grid-template-columns:1fr}.hub-eintrag{padding:24px 22px}}
-@media(max-width:700px){.hub-liste-bereich{padding-bottom:80px}}
+/* ===== Hub: typografischer Index ===== */
+.hub-kopf-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.hub-kopf-grid h1{font-size:clamp(48px,7vw,104px);line-height:.95}
+.hub-kopf-grid .anriss{margin-top:0;max-width:40ch;padding-bottom:12px}
+@media(max-width:900px){.hub-kopf-grid{grid-template-columns:1fr;gap:20px}}
+.ix-bereich{padding:8px 0 112px}
+.ix-liste{list-style:none;border-top:2px solid var(--tinte)}
+.ix-liste li{border-bottom:1px solid var(--linie)}
+.ix-zeile{position:relative;display:grid;grid-template-columns:44px minmax(0,1.15fr) minmax(0,1fr) 52px;gap:24px;align-items:center;padding:30px 18px;border-radius:var(--radius-m);transition:background-color .35s ease}
+.ix-bracket{width:34px;height:28px;border-radius:8px;border:2.5px solid var(--rose);display:grid;place-items:center;transition:background-color .3s ease,transform .45s var(--ease)}
+.ix-bracket::after{content:"";width:13px;height:3px;border-radius:2px;background:var(--rose);transition:background-color .3s ease}
+.ix-name{font-family:var(--schrift-display);font-weight:800;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.03em;line-height:1.02;transition:color .3s ease,transform .5s var(--ease)}
+.ix-name small{display:block;font-family:var(--schrift-text);font-size:14px;font-weight:700;letter-spacing:0;color:var(--rose-tief);margin-top:8px}
+.ix-text{color:var(--tinte-weich);font-size:16.5px;max-width:40ch}
+.ix-pfeil{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--linie);display:grid;place-items:center;transition:background-color .3s ease,border-color .3s ease,transform .45s var(--ease),color .3s ease}
+.ix-pfeil .ico{width:20px;height:20px}
+a.ix-zeile:hover,a.ix-zeile:focus-visible{background:var(--rose-blass)}
+a.ix-zeile:hover .ix-name{color:var(--rose-dunkel);transform:translateX(6px)}
+a.ix-zeile:hover .ix-bracket{background:var(--rose);transform:rotate(-8deg)}
+a.ix-zeile:hover .ix-bracket::after{background:#fff}
+a.ix-zeile:hover .ix-pfeil{background:var(--rose-tief);border-color:var(--rose-tief);color:#fff;transform:rotate(-45deg)}
+.ix-bald .ix-pfeil{opacity:.35}
+@media(max-width:860px){
+  .ix-zeile{grid-template-columns:34px 1fr 44px;gap:8px 16px;padding:24px 6px;align-items:start}
+  .ix-bracket{width:30px;height:24px;margin-top:4px}
+  .ix-text{grid-column:2;grid-row:2;font-size:15.5px}
+  .ix-pfeil{grid-column:3;grid-row:1;width:44px;height:44px}
+}
+@media(max-width:700px){.ix-bereich{padding-bottom:80px}}
