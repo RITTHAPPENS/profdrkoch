@@ -526,3 +526,75 @@ a.ix-zeile:hover .ix-pfeil{background:var(--rose-tief);border-color:var(--rose-t
 .varianten-fuss{margin-top:22px;color:var(--tinte-weich);font-size:15.5px}
 .varianten-fuss a,.anz-hinweis a{color:var(--rose-tief);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.varianten{grid-template-columns:1fr}.variante{padding:28px 24px 24px;border-radius:var(--radius-m)}}
+
+/* ===== Praxisseiten ===== */
+.standort-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.standort-grid .s-karte{display:flex;flex-direction:column}
+.zeiten-box{border-radius:var(--radius-m);background:var(--creme);border:1px solid var(--linie);padding:30px 34px 28px}
+.zeiten-box .zeiten{margin-top:0}
+.zeiten-box .zeiten caption{font-family:var(--schrift-display);font-size:22px;font-weight:800;padding-bottom:14px}
+.route{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:26px;color:var(--rose-tief);font-weight:800;font-size:15.5px}
+.route .ico{transition:transform .3s var(--ease)}
+.route:hover .ico,.s-link:hover .route .ico{transform:translateX(4px)}
+.s-links{display:flex;flex-wrap:wrap;gap:4px 28px}
+.s-links .route{padding-top:22px}
+.s-kurz .s-karte{display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.s-kurz .s-karte p{margin-top:12px;color:var(--tinte-weich)}
+.s-link:hover{transform:translateY(-4px);box-shadow:var(--schatten-klein)}
+.leistungen + .block{padding-top:112px}
+@media(max-width:860px){.standort-grid{grid-template-columns:1fr}.zeiten-box{padding:26px 22px}}
+.u-buehne + .block.ueber{padding-top:96px}
+
+.werte{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:2px solid var(--tinte)}
+.wert{padding:26px 26px 6px 0}
+.wert+.wert{padding-left:26px;border-left:1px solid var(--linie)}
+.wert h3{font-size:22px}
+.wert p{margin-top:8px;color:var(--tinte-weich);font-size:15.5px;line-height:1.55}
+@media(max-width:900px){.werte{grid-template-columns:1fr 1fr}.wert:nth-child(3){padding-left:0;border-left:none}.wert:nth-child(n+3){border-top:1px solid var(--linie)}}
+@media(max-width:520px){.werte{grid-template-columns:1fr}.wert,.wert+.wert{padding:20px 0 4px;border-left:none}.wert+.wert{border-top:1px solid var(--linie)}}
+
+.stelle{margin-top:48px;background:var(--creme);border:1px solid var(--linie);border-radius:var(--radius-l);padding:44px 44px 40px}
+.stelle-kopf h3{font-size:clamp(24px,2.4vw,32px)}
+.stelle-daten{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stelle-daten li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--rose-blass);color:var(--rose-dunkel);font-weight:700;font-size:14.5px}
+.stelle-inhalt{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin:32px 0 34px;padding-top:28px;border-top:1px solid var(--linie)}
+.stelle-inhalt h4{font-family:var(--schrift-display);font-size:19px}
+.stelle-inhalt ul{list-style:none;margin-top:12px;display:grid;gap:10px}
+.stelle-inhalt li{position:relative;padding-left:22px;color:var(--tinte-weich);font-size:16px}
+.stelle-inhalt li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:8px;border-radius:3px;border:2px solid var(--rose)}
+@media(max-width:860px){.stelle{padding:28px 22px;border-radius:var(--radius-m)}.stelle-inhalt{grid-template-columns:1fr}}
+
+.bewerben-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px 80px;align-items:start}
+.bewerben-alt{margin-top:24px;font-size:15.5px;color:var(--tinte-weich)}
+.bewerben-alt a,.check a{color:var(--rose-tief);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.formular{display:grid;gap:18px;background:var(--creme);border:1px solid var(--linie);border-radius:var(--radius-l);padding:36px}
+.feld{display:grid;gap:8px}
+.feld-reihe{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.feld label{font-weight:700;font-size:15px}
+.feld label span{font-weight:500;color:var(--tinte-weich)}
+.feld input,.feld textarea{font:inherit;font-size:16px;color:var(--tinte);background:var(--papier);border:1.5px solid rgba(34,48,42,.22);border-radius:12px;padding:13px 15px;width:100%;transition:border-color .2s,box-shadow .2s}
+.feld textarea{resize:vertical;min-height:120px}
+.feld input::placeholder{color:#7A857F}
+.feld input:focus,.feld textarea:focus{outline:none;border-color:var(--gruen);box-shadow:0 0 0 3px rgba(51,96,77,.18)}
+.feld.fehler input{border-color:var(--rose-tief)}
+.check{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:14.5px;color:var(--tinte-weich);line-height:1.5;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--gruen)}
+.check.fehler span{color:var(--rose-dunkel)}
+.formular .knopf{justify-self:start}
+.formular-status{font-weight:700;font-size:15px;color:var(--gruen)}
+.formular-status.fehler{color:var(--rose-dunkel)}
+@media(max-width:900px){.bewerben-grid{grid-template-columns:1fr}.formular{padding:24px 20px;border-radius:var(--radius-m)}.feld-reihe{grid-template-columns:1fr}}
+
+.kontakt-buehne h1{font-size:clamp(44px,6vw,80px)}
+.kontakt-buehne .anriss{max-width:52ch}
+.wege{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:16px;margin-top:44px}
+.weg{display:flex;flex-direction:column;gap:4px;padding:26px 24px;border-radius:var(--radius-m);background:var(--papier);border:1px solid var(--linie);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.weg:hover{transform:translateY(-4px);box-shadow:var(--schatten-klein)}
+.weg .ico{width:30px;height:30px;color:var(--rose-tief);margin-bottom:14px}
+.weg strong{font-family:var(--schrift-display);font-size:19px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.weg span{font-size:14.5px;color:var(--tinte-weich)}
+.weg-voll{background:var(--rose-tief);border-color:var(--rose-tief);color:#fff}
+.weg-voll .ico{color:#fff}
+.weg-voll span{color:rgba(255,255,255,.85)}
+@media(max-width:1000px){.wege{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wege{grid-template-columns:1fr}}

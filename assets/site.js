@@ -69,3 +69,22 @@
     });
   });
 })();
+
+/* Bewerbungsformular (Prototyp: es wird nichts versendet) */
+(function(){
+  var f=document.getElementById('bewerbung'); if(!f) return;
+  var status=f.querySelector('.formular-status');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var ok=true, erstes=null;
+    f.querySelectorAll('[required]').forEach(function(el){
+      var gut=el.type==='checkbox'?el.checked:(el.value.trim()!=='' && (el.type!=='email'||/^\S+@\S+\.\S+$/.test(el.value)));
+      var box=el.closest('.feld')||el.closest('.check'); box.classList.toggle('fehler',!gut);
+      el.setAttribute('aria-invalid',gut?'false':'true');
+      if(!gut){ok=false; erstes=erstes||el;}
+    });
+    if(!ok){status.textContent='Bitte füllen Sie die markierten Felder aus.';status.classList.add('fehler');erstes.focus();return;}
+    status.classList.remove('fehler');
+    status.textContent='Vielen Dank! Ihre Bewerbung ist bei uns angekommen. Wir melden uns zeitnah.';
+    f.reset();
+  });
+})();
