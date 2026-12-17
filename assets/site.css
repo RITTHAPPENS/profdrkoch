@@ -607,3 +607,14 @@ a.ix-zeile:hover .ix-pfeil{background:var(--rose-tief);border-color:var(--rose-t
 .fakten dt{font-size:13px;font-weight:800;color:var(--rose-tief)}
 .fakten dd{margin-top:3px;font-family:var(--schrift-display);font-weight:800;font-size:19px;letter-spacing:-.015em;line-height:1.25}
 @media(max-width:520px){.fakten div{padding-right:16px;max-width:none}.fakten div+div{padding-left:16px}.fakten dd{font-size:16px}}
+
+/* Drei Varianten nebeneinander */
+.varianten-drei{grid-template-columns:repeat(3,1fr)}
+.variante-papier{background:var(--creme);color:var(--tinte);border:1px solid var(--linie)}
+.variante-papier h3{color:var(--tinte)}
+.variante-papier p{color:var(--tinte-weich)}
+.variante-papier dl div{border-top-color:rgba(34,48,42,.18)}
+.variante-papier dt{color:var(--rose-tief)}
+.variante-link{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.variante-link:hover{transform:translateY(-4px);box-shadow:var(--schatten-klein)}
+@media(max-width:1000px){.varianten-drei{grid-template-columns:1fr}}
