@@ -598,3 +598,12 @@ a.ix-zeile:hover .ix-pfeil{background:var(--rose-tief);border-color:var(--rose-t
 .weg-voll span{color:rgba(255,255,255,.85)}
 @media(max-width:1000px){.wege{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.wege{grid-template-columns:1fr}}
+
+/* Eckdaten im Hero der Leistungsseiten */
+.fakten{display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:start;margin-top:28px}
+.fakten div{padding:2px 26px 2px 0;max-width:13em}
+.fakten dd{text-wrap:balance}
+.fakten div+div{padding-left:26px;border-left:1px solid rgba(34,48,42,.18)}
+.fakten dt{font-size:13px;font-weight:800;color:var(--rose-tief)}
+.fakten dd{margin-top:3px;font-family:var(--schrift-display);font-weight:800;font-size:19px;letter-spacing:-.015em;line-height:1.25}
+@media(max-width:520px){.fakten div{padding-right:16px;max-width:none}.fakten div+div{padding-left:16px}.fakten dd{font-size:16px}}
