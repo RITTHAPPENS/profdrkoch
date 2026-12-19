@@ -618,3 +618,27 @@ a.ix-zeile:hover .ix-pfeil{background:var(--rose-tief);border-color:var(--rose-t
 .variante-link{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .variante-link:hover{transform:translateY(-4px);box-shadow:var(--schatten-klein)}
 @media(max-width:1000px){.varianten-drei{grid-template-columns:1fr}}
+
+/* Bildnachweis unter dem Hero-Bild */
+.u-bild-hell{background:#fff}
+.u-bild-hell img{object-fit:contain}
+.u-bild figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--tinte-weich);background:rgba(255,253,251,.9);padding:4px 10px;border-radius:999px}
+.u-bild{position:relative}
+
+/* Rechtliche Seiten */
+.recht-kopf{padding:72px 0 8px}
+.recht-kopf h1{font-size:clamp(40px,5.6vw,72px);hyphens:manual}
+.recht-kopf .anriss{margin-top:16px;max-width:56ch}
+.recht{padding:40px 0 112px}
+.recht-text > *{max-width:760px}
+.recht-text h2{font-size:clamp(22px,2.2vw,28px);margin-top:44px}
+.recht-text h3{font-size:18px;margin-top:24px}
+.recht-text p{margin-top:12px;line-height:1.65;color:var(--tinte-weich)}
+.recht-text a{color:var(--rose-tief);text-decoration:underline;text-underline-offset:3px}
+.recht-spalten{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px}
+.entwurf{background:var(--rose-blass);color:var(--rose-dunkel)!important;font-weight:700;padding:14px 18px;border-radius:14px;margin-top:0!important}
+.offen{background:#FFF1B8;color:var(--tinte);padding:1px 6px;border-radius:6px;font-weight:600}
+.recht-stand{margin-top:40px!important;font-size:14px}
+.fehlerseite{padding:120px 0 140px}
+.fehlerseite .buehne-knoepfe{margin-top:32px}
+@media(max-width:700px){.recht-kopf{padding:48px 0 0}.recht-spalten{grid-template-columns:1fr}.recht{padding-bottom:80px}}
